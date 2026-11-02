@@ -1,0 +1,8 @@
+# Anciennes versions, gardées seulement en local
+v1/
+v2/
+v3/
+
+# Fichiers de travail
+.taste-skill/
+serve.ps1
