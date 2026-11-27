@@ -170,8 +170,6 @@ function showImage(i, scroll) {
   galImage.classList.remove("is-new");
   void galImage.offsetWidth;
   galImage.classList.add("is-new");
-  $("#galTitle").innerHTML = styleTitle(it.title);
-  $("#galDesc").textContent = it.desc;
   $("#galCount").textContent = `${current + 1} / ${images.length}`;
   imageCards.forEach((c, j) => c.classList.toggle("is-current", j === current));
   if (scroll) $(".gallery__stage").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
