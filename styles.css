@@ -377,8 +377,9 @@ main, .footer { padding-left: var(--rail); }
 .chip.is-on { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 8px 30px -10px rgba(245, 130, 58, .6); }
 
 .ready { margin-top: 26px; padding: 22px; border-radius: 18px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--line); animation: fadeIn .5s var(--ease); }
-.ready__title { font-weight: 700; margin-bottom: 12px; }
-.ready__msg { margin: 0 0 18px; white-space: pre-wrap; font-family: var(--mono); font-size: 13px; color: var(--muted); line-height: 1.7; }
+.ready__title { margin-bottom: 14px; }
+.ready__note { margin: -4px 0 18px; font-size: 14px; color: var(--muted); }
+.ready__msg { margin: 0 0 18px; white-space: pre-wrap; font-family: var(--font); font-size: 16px; color: rgba(239, 238, 235, .88); line-height: 1.65; }
 .ready__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .quote__contact { position: sticky; top: 40px; padding-top: 12px; }

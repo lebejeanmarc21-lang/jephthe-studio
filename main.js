@@ -234,25 +234,40 @@ function needAnswers() {
     : `${el.dataset.name} : ${$$(".chip.is-on", el).map((c) => c.textContent).join(", ") || "—"}`);
 }
 
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const msg = [
-    "Bonjour Jephthe Studio,",
+function buildMessage() {
+  const projet = form.projet.value.trim();
+  return [
+    "Bonjour Jephthe Studio, je souhaite un devis.",
     "",
-    `Nom / entreprise : ${form.nom.value.trim() || "—"}`,
+    `Nom : ${form.nom.value.trim() || "—"}`,
     `Contact : ${form.tel.value.trim() || "—"}`,
     `Besoin : ${$('[data-name="besoin"] .chip.is-on').textContent}`,
     ...needAnswers(),
-    "",
-    `Projet : ${form.projet.value.trim() || "—"}`,
+    ...(projet ? ["", `Projet : ${projet}`] : []),
   ].join("\n");
+}
+
+function prepareMessage() {
+  const msg = buildMessage();
   $("#readyMsg").textContent = msg;
+  // wa.me ouvre la conversation WhatsApp du studio avec le message déjà écrit
   $("#sendWa").href = WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
     : `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande de devis")}&body=${encodeURIComponent(msg)}`;
+}
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  prepareMessage();
   $("#ready").hidden = false;
   $("#ready").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
 });
+
+// Si le client modifie le formulaire après coup, le message prêt se met à jour
+const refreshReady = () => { if (!$("#ready").hidden) prepareMessage(); };
+form.addEventListener("input", refreshReady);
+form.addEventListener("change", refreshReady);
+form.addEventListener("click", (e) => { if (e.target.closest(".chip")) refreshReady(); });
 
 /* ---------- Boutons « Copier » ---------- */
 async function copy(text) {
