@@ -61,8 +61,8 @@
 
     <!-- 1. FILMS IA : la vidéo choisie se lit en grand dans l'accueil -->
     <section class="hero" data-section="top" aria-label="Films IA">
-      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline poster="assets/smoke-can.jpg">
-        <source src="assets/video-1.mp4" type="video/mp4" />
+      <video class="hero__video" id="heroVideo" autoplay muted loop playsinline poster="assets/poster-himra-vs-jeph.jpg" style="object-position: 50% 28%;">
+        <source src="assets/film-himra-vs-jeph.mp4" type="video/mp4" />
       </video>
       <div class="hero__shade"></div>
 
@@ -72,7 +72,7 @@
       </button>
 
       <div class="hero__content">
-        <p class="eyebrow"><span class="mark-dot"></span>Films IA · <span id="nowPlaying">En lecture : N'Welly Frozen</span></p>
+        <p class="eyebrow"><span class="mark-dot"></span>Films IA · <span id="nowPlaying">En lecture : Himra vs Jeph</span></p>
         <h1 class="display">
           <span class="line"><span>Au-delà</span></span>
           <span class="line"><em class="serif grad-text">du réel…</em></span>
@@ -90,7 +90,19 @@
       </div>
       <div class="row" data-row>
         <div class="row__track" id="filmRow">
-          <button class="card card--film is-playing" type="button" data-video="assets/video-1.mp4" data-poster="assets/smoke-can.jpg" data-title="N'Welly Frozen">
+          <button class="card card--film is-playing" type="button" data-video="assets/film-himra-vs-jeph.mp4" data-poster="assets/poster-himra-vs-jeph.jpg" data-pos="50% 28%" data-title="Himra vs Jeph">
+            <video src="assets/film-himra-vs-jeph.mp4" poster="assets/poster-himra-vs-jeph.jpg" muted loop playsinline preload="metadata" style="object-position: 50% 30%;"></video>
+            <span class="card__play"><svg><use href="#i-play" /></svg></span>
+            <span class="card__now">En lecture</span>
+            <span class="card__title">Himra vs Jeph</span>
+          </button>
+          <button class="card card--film" type="button" data-video="assets/film-2.mp4" data-poster="assets/poster-film-2.jpg" data-pos="50% 40%" data-title="Le Dîner">
+            <video src="assets/film-2.mp4" poster="assets/poster-film-2.jpg" muted loop playsinline preload="metadata" style="object-position: 50% 40%;"></video>
+            <span class="card__play"><svg><use href="#i-play" /></svg></span>
+            <span class="card__now">En lecture</span>
+            <span class="card__title">Le Dîner</span>
+          </button>
+          <button class="card card--film" type="button" data-video="assets/video-1.mp4" data-poster="assets/smoke-can.jpg" data-title="N'Welly Frozen">
             <video src="assets/video-1.mp4" poster="assets/frozen-can.jpg" muted loop playsinline preload="metadata"></video>
             <span class="card__play"><svg><use href="#i-play" /></svg></span>
             <span class="card__now">En lecture</span>

@@ -139,6 +139,7 @@ function playFilm(card) {
   filmCards.forEach((c) => c.classList.toggle("is-playing", c === card));
   $("#nowPlaying").textContent = `En lecture : ${card.dataset.title}`;
   heroVideo.poster = card.dataset.poster;
+  heroVideo.style.objectPosition = card.dataset.pos || "50% 50%";
   heroVideo.src = card.dataset.video;
   heroVideo.currentTime = 0;
   heroVideo.play().catch(() => {});

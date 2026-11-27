@@ -485,6 +485,8 @@ main, .footer { padding-left: var(--rail); }
   .brand small { display: none; }
   .sound { top: calc(56svh - 66px); right: 16px; }
   .hero__content { margin: -6px 0 34px; }
+  .hero__content .eyebrow { display: block; line-height: 1.7; }
+  .hero__content .eyebrow .mark-dot { display: inline-block; margin-right: 8px; vertical-align: middle; }
   .hero__ctas .btn { flex: 1 1 100%; }
   .display { font-size: clamp(3rem, 16vw, 4.4rem); }
   .card { width: 74vw; }
