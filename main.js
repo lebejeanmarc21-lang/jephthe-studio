@@ -182,17 +182,17 @@ $("#galOpen").addEventListener("click", openCurrent);
 $("#galFrame").addEventListener("click", openCurrent);
 
 /* ---------- Boutons qui pré-remplissent le devis ---------- */
-function preselect(label, text) {
-  $$('[data-name="besoin"] .chip').forEach((c) => c.classList.toggle("is-on", c.textContent === label));
+function preselect(need, text) {
+  setNeed(need);
   if (text) $("#quoteForm").projet.value = text;
 }
 $("#galSimilar").addEventListener("click", () => {
-  preselect("Images IA", `Je voudrais un projet dans l'esprit de « ${plainTitle(images[current].title)} ».`);
+  preselect("images", `Je voudrais un projet dans l'esprit de « ${plainTitle(images[current].title)} ».`);
 });
-$("#socialCta").addEventListener("click", () => preselect("Social media management"));
+$("#socialCta").addEventListener("click", () => preselect("social"));
 
 /* ---------- Devis ---------- */
-$$(".chips").forEach((group) => {
+$$('.chips:not([data-name="besoin"])').forEach((group) => {
   const multi = group.hasAttribute("data-multi");
   $$(".chip", group).forEach((chip) => chip.addEventListener("click", () => {
     if (multi) { chip.classList.toggle("is-on"); return; }
@@ -201,7 +201,38 @@ $$(".chips").forEach((group) => {
 });
 
 const form = $("#quoteForm");
-const picked = (name) => $$(`[data-name="${name}"] .chip.is-on`).map((c) => c.textContent).join(", ") || "—";
+
+// Un seul besoin à la fois : il affiche ses propres questions
+const projectHints = {
+  video: "Votre produit, le message à faire passer, l'ambiance, des références que vous aimez…",
+  images: "Ce que les images doivent montrer, l'ambiance, les couleurs, des exemples que vous aimez…",
+  social: "Votre activité, vos objectifs (notoriété, ventes, abonnés…), vos comptes actuels…",
+  packshot: "Votre produit, la mise en scène souhaitée, le style de votre marque…",
+  formation: "Ce que vous voulez savoir faire après la formation, vos outils actuels…",
+  autre: "Décrivez librement votre besoin, nous revenons vers vous avec une proposition…",
+};
+const needChips = $$('[data-name="besoin"] .chip');
+function setNeed(need) {
+  needChips.forEach((c) => {
+    const on = c.dataset.need === need;
+    c.classList.toggle("is-on", on);
+    c.setAttribute("aria-checked", String(on));
+    c.setAttribute("role", "radio");
+  });
+  $$(".need").forEach((block) => { block.hidden = block.dataset.for !== need; });
+  form.projet.placeholder = projectHints[need];
+}
+needChips.forEach((c) => c.addEventListener("click", () => setNeed(c.dataset.need)));
+setNeed("video");
+
+// Réponses du bloc affiché, dans l'ordre du formulaire
+function needAnswers() {
+  const block = $(`.need[data-for="${$('[data-name="besoin"] .chip.is-on').dataset.need}"]`);
+  if (!block) return [];
+  return $$(".chips, select", block).map((el) => el.matches("select")
+    ? `${el.dataset.label} : ${el.value}`
+    : `${el.dataset.name} : ${$$(".chip.is-on", el).map((c) => c.textContent).join(", ") || "—"}`);
+}
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -210,11 +241,8 @@ form.addEventListener("submit", (e) => {
     "",
     `Nom / entreprise : ${form.nom.value.trim() || "—"}`,
     `Contact : ${form.tel.value.trim() || "—"}`,
-    `Besoin : ${picked("besoin")}`,
-    `Format : ${picked("format")}`,
-    `Durée : ${form.duree.value}`,
-    `Délai : ${form.delai.value}`,
-    `Diffusion : ${form.diffusion.value}`,
+    `Besoin : ${$('[data-name="besoin"] .chip.is-on').textContent}`,
+    ...needAnswers(),
     "",
     `Projet : ${form.projet.value.trim() || "—"}`,
   ].join("\n");

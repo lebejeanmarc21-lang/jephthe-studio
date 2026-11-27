@@ -216,41 +216,148 @@
 
           <fieldset class="field">
             <legend>Votre besoin</legend>
-            <div class="chips" data-name="besoin" data-multi>
-              <button type="button" class="chip is-on">Vidéo IA</button>
-              <button type="button" class="chip">Images IA</button>
-              <button type="button" class="chip" data-chip="social">Social media management</button>
-              <button type="button" class="chip">Packshot produit</button>
-              <button type="button" class="chip">Formation</button>
-              <button type="button" class="chip">Autre</button>
+            <div class="chips" data-name="besoin" role="radiogroup">
+              <button type="button" class="chip is-on" data-need="video">Vidéo IA</button>
+              <button type="button" class="chip" data-need="images">Images IA</button>
+              <button type="button" class="chip" data-need="social">Social media management</button>
+              <button type="button" class="chip" data-need="packshot">Packshot produit</button>
+              <button type="button" class="chip" data-need="formation">Formation</button>
+              <button type="button" class="chip" data-need="autre">Autre</button>
             </div>
           </fieldset>
 
-          <div class="grid2">
-            <fieldset class="field">
-              <legend>Format</legend>
-              <div class="chips" data-name="format">
-                <button type="button" class="chip is-on">16:9</button>
-                <button type="button" class="chip">9:16</button>
-                <button type="button" class="chip">1:1</button>
-              </div>
-            </fieldset>
-            <label class="field"><span>Durée</span>
-              <select name="duree"><option>15 secondes</option><option selected>30 secondes</option><option>45 à 60 secondes</option><option>1 à 3 minutes</option><option>Images uniquement</option><option>Non concerné</option></select>
-            </label>
+          <!-- Questions propres à chaque besoin : seul le bloc du besoin choisi est affiché -->
+          <div class="need" data-for="video">
+            <div class="grid2">
+              <fieldset class="field">
+                <legend>Format</legend>
+                <div class="chips" data-name="Format">
+                  <button type="button" class="chip is-on">16:9</button>
+                  <button type="button" class="chip">9:16</button>
+                  <button type="button" class="chip">1:1</button>
+                </div>
+              </fieldset>
+              <label class="field"><span>Durée</span>
+                <select data-label="Durée"><option>15 secondes</option><option selected>30 secondes</option><option>45 à 60 secondes</option><option>1 à 3 minutes</option><option>Court-métrage</option></select>
+              </label>
+            </div>
+            <div class="grid2">
+              <label class="field"><span>Délai</span>
+                <select data-label="Délai"><option>Urgent (moins d'une semaine)</option><option selected>2 à 3 semaines</option><option>Plus d'un mois</option><option>Pas encore défini</option></select>
+              </label>
+              <label class="field"><span>Diffusion</span>
+                <select data-label="Diffusion"><option selected>Réseaux sociaux</option><option>TV / cinéma</option><option>Site web</option><option>Salon ou événement</option><option>Plusieurs canaux</option></select>
+              </label>
+            </div>
           </div>
 
-          <div class="grid2">
-            <label class="field"><span>Délai</span>
-              <select name="delai"><option>Urgent (moins d'une semaine)</option><option selected>2 à 3 semaines</option><option>Plus d'un mois</option><option>Pas encore défini</option></select>
-            </label>
-            <label class="field"><span>Diffusion</span>
-              <select name="diffusion"><option selected>Réseaux sociaux</option><option>TV / cinéma</option><option>Site web</option><option>Salon ou événement</option><option>Plusieurs canaux</option></select>
+          <div class="need" data-for="images" hidden>
+            <div class="grid2">
+              <label class="field"><span>Nombre d'images</span>
+                <select data-label="Nombre d'images"><option>1 image</option><option selected>2 à 5 images</option><option>6 à 10 images</option><option>Plus de 10 images</option></select>
+              </label>
+              <fieldset class="field">
+                <legend>Format</legend>
+                <div class="chips" data-name="Format">
+                  <button type="button" class="chip is-on">1:1</button>
+                  <button type="button" class="chip">4:5</button>
+                  <button type="button" class="chip">9:16</button>
+                  <button type="button" class="chip">16:9</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="grid2">
+              <label class="field"><span>Utilisation</span>
+                <select data-label="Utilisation"><option selected>Réseaux sociaux</option><option>Affiche / impression</option><option>Site web / e-commerce</option><option>Plusieurs supports</option></select>
+              </label>
+              <label class="field"><span>Délai</span>
+                <select data-label="Délai"><option>Urgent (moins d'une semaine)</option><option selected>1 à 2 semaines</option><option>Plus d'un mois</option><option>Pas encore défini</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="need" data-for="social" hidden>
+            <fieldset class="field">
+              <legend>Réseaux à gérer <small>(plusieurs choix possibles)</small></legend>
+              <div class="chips" data-name="Réseaux à gérer" data-multi>
+                <button type="button" class="chip is-on">Facebook</button>
+                <button type="button" class="chip is-on">Instagram</button>
+                <button type="button" class="chip">TikTok</button>
+                <button type="button" class="chip">LinkedIn</button>
+                <button type="button" class="chip">YouTube</button>
+              </div>
+            </fieldset>
+            <div class="grid2">
+              <label class="field"><span>Publications souhaitées</span>
+                <select data-label="Publications souhaitées"><option>2 à 3 par semaine</option><option selected>4 à 5 par semaine</option><option>Tous les jours</option><option>À définir ensemble</option></select>
+              </label>
+              <label class="field"><span>Vos comptes</span>
+                <select data-label="Comptes"><option selected>Déjà actifs</option><option>Peu actifs, à relancer</option><option>À créer</option></select>
+              </label>
+            </div>
+            <div class="grid2">
+              <label class="field"><span>Durée d'accompagnement</span>
+                <select data-label="Durée d'accompagnement"><option>1 mois (essai)</option><option selected>3 mois</option><option>6 mois</option><option>12 mois</option><option>À définir</option></select>
+              </label>
+              <label class="field"><span>Démarrage</span>
+                <select data-label="Démarrage"><option selected>Dès que possible</option><option>Dans le mois</option><option>Pas encore défini</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="need" data-for="packshot" hidden>
+            <div class="grid2">
+              <label class="field"><span>Nombre de produits</span>
+                <select data-label="Nombre de produits"><option selected>1 produit</option><option>2 à 5 produits</option><option>Plus de 5 produits</option></select>
+              </label>
+              <label class="field"><span>Photos du produit</span>
+                <select data-label="Photos du produit"><option selected>J'ai des photos à vous envoyer</option><option>Je n'ai pas encore de photos</option></select>
+              </label>
+            </div>
+            <fieldset class="field">
+              <legend>Ambiance</legend>
+              <div class="chips" data-name="Ambiance">
+                <button type="button" class="chip is-on">Givre</button>
+                <button type="button" class="chip">Splash</button>
+                <button type="button" class="chip">Fumée</button>
+                <button type="button" class="chip">Studio</button>
+                <button type="button" class="chip">Lifestyle</button>
+                <button type="button" class="chip">À proposer</button>
+              </div>
+            </fieldset>
+            <div class="grid2">
+              <label class="field"><span>Utilisation</span>
+                <select data-label="Utilisation"><option selected>Réseaux sociaux</option><option>Site web / e-commerce</option><option>Affiche / emballage</option><option>Plusieurs supports</option></select>
+              </label>
+              <label class="field"><span>Délai</span>
+                <select data-label="Délai"><option>Urgent (moins d'une semaine)</option><option selected>1 à 2 semaines</option><option>Plus d'un mois</option><option>Pas encore défini</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="need" data-for="formation" hidden>
+            <fieldset class="field">
+              <legend>Type de formation</legend>
+              <div class="chips" data-name="Type de formation">
+                <button type="button" class="chip is-on">Formation en ligne</button>
+                <button type="button" class="chip">Coaching privé</button>
+              </div>
+            </fieldset>
+            <div class="grid2">
+              <label class="field"><span>Ce que vous voulez apprendre</span>
+                <select data-label="Objectif"><option>Créer des images IA</option><option>Créer des vidéos IA</option><option selected>Images et vidéos IA</option></select>
+              </label>
+              <label class="field"><span>Votre niveau</span>
+                <select data-label="Niveau"><option selected>Débutant</option><option>Intermédiaire</option><option>Avancé</option></select>
+              </label>
+            </div>
+            <label class="field"><span>Disponibilités</span>
+              <select data-label="Disponibilités"><option selected>En semaine</option><option>En soirée</option><option>Le week-end</option><option>Flexible</option></select>
             </label>
           </div>
 
           <label class="field"><span>Votre projet</span>
-            <textarea name="projet" rows="4" placeholder="Votre produit, le message à faire passer, l'ambiance, les réseaux à gérer, des références que vous aimez…"></textarea>
+            <textarea name="projet" rows="4" placeholder="Votre produit, le message à faire passer, l'ambiance, des références que vous aimez…"></textarea>
           </label>
 
           <button type="submit" class="btn btn--grad magnetic">Préparer ma demande <span class="arrow">→</span></button>
