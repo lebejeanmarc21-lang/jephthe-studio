@@ -133,52 +133,65 @@ $("#viewerClose").addEventListener("click", closeViewer);
 viewer.addEventListener("click", (e) => { if (e.target === viewer) closeViewer(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !viewer.hidden) closeViewer(); });
 
-$$(".card[data-src]").forEach((card) => card.addEventListener("click", () => {
-  openViewer(card.dataset.media, card.dataset.src, card.dataset.title);
-}));
+/* ---------- Films IA : le film cliqué se lit en grand dans l'accueil ---------- */
+const filmCards = $$(".card--film");
+function playFilm(card) {
+  filmCards.forEach((c) => c.classList.toggle("is-playing", c === card));
+  $("#nowPlaying").textContent = `En lecture : ${card.dataset.title}`;
+  heroVideo.poster = card.dataset.poster;
+  heroVideo.src = card.dataset.video;
+  heroVideo.currentTime = 0;
+  heroVideo.play().catch(() => {});
+  const hero = $(".hero");
+  hero.classList.remove("is-switching");
+  void hero.offsetWidth;
+  hero.classList.add("is-switching");
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+}
+filmCards.forEach((card) => card.addEventListener("click", () => playFilm(card)));
 
-/* ---------- Vitrines (films et images) ---------- */
-$$("[data-showcase]").forEach((sc) => {
-  const items = JSON.parse($("[data-sc-items]", sc).textContent);
-  const frame = $("[data-sc-frame]", sc);
-  const title = $("[data-sc-title]", sc);
-  const desc = $("[data-sc-desc]", sc);
-  const count = $("[data-sc-count]", sc);
-  let i = 0;
+/* ---------- Images : la vignette cliquée s'affiche en grand ---------- */
+const images = [
+  { src: "assets/splash-cocktail.jpg", alt: "Canette N'Welly sous une explosion de jus", title: "N'Welly<br />Splash", desc: "Packshot boisson : explosion de jus et de mousse, gouttes figées, lumière studio." },
+  { src: "assets/frozen-can.jpg", alt: "Canette givrée dans la neige", title: "N'Welly<br />Frozen", desc: "Givre épais, glaçons cristallins et vapeur froide : la fraîcheur rendue visible." },
+  { src: "assets/smoke-can.jpg", alt: "Canette dans la glace pilée et la fumée", title: "Ice<br />Smoke", desc: "Macro dans la glace pilée, gouttes de condensation et fumée enveloppante." },
+  { src: "assets/pour.jpg", alt: "Jus versé dans un verre de glaçons", title: "N'Welly<br />Pour", desc: "Image lifestyle : le jus versé, les éclaboussures figées, un bokeh doré." },
+  { src: "assets/burger-cola.jpg", alt: "Burger grillé et bouteille givrée", title: "Street<br />Food", desc: "Food design : burger grillé fumant et boisson givrée sur un comptoir de rue." },
+];
+const galImage = $("#galImage");
+const imageCards = $$(".card--image");
+let current = 0;
 
-  const render = () => {
-    const it = items[i];
-    frame.innerHTML = it.type === "video"
-      ? `<video src="${it.src}" poster="${it.poster || ""}" muted loop playsinline ${reduceMotion ? "" : "autoplay"}></video>`
-      : `<img src="${it.src}" alt="${it.alt || ""}" />`;
-    title.innerHTML = styleTitle(it.title);
-    desc.textContent = it.desc;
-    count.textContent = `${i + 1} / ${items.length}`;
-  };
-  $("[data-sc-prev]", sc).addEventListener("click", () => { i = (i - 1 + items.length) % items.length; render(); });
-  $("[data-sc-next]", sc).addEventListener("click", () => { i = (i + 1) % items.length; render(); });
-  $("[data-sc-open]", sc).addEventListener("click", () => {
-    const it = items[i];
-    openViewer(it.type, it.src, plainTitle(it.title), it.poster);
-  });
-  // « Un projet similaire » pré-remplit le formulaire
-  $("[data-similar]", sc).addEventListener("click", () => {
-    const it = items[i];
-    const projet = $("#quoteForm").projet;
-    projet.value = `Je voudrais un projet dans l'esprit de « ${plainTitle(it.title)} ».`;
-    const want = it.type === "video" ? "Vidéo IA" : "Images IA";
-    $$('[data-name="besoin"] .chip').forEach((c) => c.classList.toggle("is-on", c.textContent === want));
-  });
+function showImage(i, scroll) {
+  current = (i + images.length) % images.length;
+  const it = images[current];
+  galImage.src = it.src;
+  galImage.alt = it.alt;
+  galImage.classList.remove("is-new");
+  void galImage.offsetWidth;
+  galImage.classList.add("is-new");
+  $("#galTitle").innerHTML = styleTitle(it.title);
+  $("#galDesc").textContent = it.desc;
+  $("#galCount").textContent = `${current + 1} / ${images.length}`;
+  imageCards.forEach((c, j) => c.classList.toggle("is-current", j === current));
+  if (scroll) $(".gallery__stage").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
+imageCards.forEach((card) => card.addEventListener("click", () => showImage(+card.dataset.index, true)));
+$("#galPrev").addEventListener("click", () => showImage(current - 1));
+$("#galNext").addEventListener("click", () => showImage(current + 1));
+const openCurrent = () => openViewer("image", images[current].src, plainTitle(images[current].title));
+$("#galOpen").addEventListener("click", openCurrent);
+$("#galFrame").addEventListener("click", openCurrent);
 
-  // Les vidéos de la vitrine ne tournent que lorsqu'elle est visible
-  new IntersectionObserver(([e]) => {
-    const v = $("video", frame);
-    if (!v) return;
-    if (e.isIntersecting && !reduceMotion) v.play().catch(() => {}); else v.pause();
-  }, { threshold: 0.3 }).observe(frame);
-
-  render();
+/* ---------- Boutons qui pré-remplissent le devis ---------- */
+function preselect(label, text) {
+  $$('[data-name="besoin"] .chip').forEach((c) => c.classList.toggle("is-on", c.textContent === label));
+  if (text) $("#quoteForm").projet.value = text;
+}
+$("#galSimilar").addEventListener("click", () => {
+  preselect("Images IA", `Je voudrais un projet dans l'esprit de « ${plainTitle(images[current].title)} ».`);
 });
+$("#socialCta").addEventListener("click", () => preselect("Social media management"));
 
 /* ---------- Devis ---------- */
 $$(".chips").forEach((group) => {
@@ -228,7 +241,7 @@ if (!reduceMotion) {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  $$(".showcase__text, .showcase__media, .services .row, .quote__form, .quote__contact, .faq, .banner, .finale > *").forEach((el) => {
+  $$(".gallery__text, .gallery__media, .social__head, .pillar, .social__cta, .references .display, .logo, .quote__form, .quote__contact, .faq, .finale > *").forEach((el) => {
     el.classList.add("js-reveal");
     io.observe(el);
   });
