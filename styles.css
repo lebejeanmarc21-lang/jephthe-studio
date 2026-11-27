@@ -281,7 +281,8 @@ main, .footer { padding-left: var(--rail); }
   display: grid; grid-template-columns: minmax(300px, 5fr) 6fr; align-items: center; gap: clamp(28px, 5vw, 80px);
   padding: 0 var(--pad); margin-bottom: clamp(48px, 6vw, 80px);
 }
-.gallery__text .eyebrow { margin-bottom: 24px; }
+.gallery { padding-top: clamp(40px, 5vw, 72px); }
+.gallery__head { margin-bottom: clamp(24px, 3vw, 36px); }
 .gallery__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .gallery__media { position: relative; }
 .gallery__frame {
